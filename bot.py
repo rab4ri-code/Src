@@ -52,8 +52,10 @@ class Bot(Client):
             sleep_threshold=5
         )
 
+
     async def start(self, *args, **kwargs):
-    await super().start(*args, **kwargs)
+        kwargs.pop("use_qr", None)
+        await super().start(*args, **kwargs)
         await db.setup()
         await self.set_bot_commands([
             types.BotCommand("start", "Start the bot"),
@@ -62,11 +64,14 @@ class Bot(Client):
             types.BotCommand("help", "How to use"),
             types.BotCommand("cancel", "Cancel login or batch"),
         ])
-        try:  # show the command list behind the menu button
-            await self.set_chat_menu_button(menu_button=types.MenuButtonCommands())
+        try:
+            await self.set_chat_menu_button(
+                menu_button=types.MenuButtonCommands()
+            )
         except Exception as e:
             print(f"Menu button not set: {e}")
         print('Bot Started Powered By @VJ_Bots')
+
 
 if __name__ == "__main__":
     start_health_server()
